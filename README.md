@@ -70,6 +70,9 @@ Requires Node.js 18+.
 npm install
 npx playwright install chromium
 
+# Rebuild the ready-to-paste prompts (tasks/*/prompt.txt) after changing a prompt or input
+npm run prompts
+
 # Sanity check: the reference suite passes on the correct build and catches all 4 bugs
 npm run test:reference
 

@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "serve": "node scripts/serve.mjs",
+    "prompts": "node scripts/build-prompts.mjs",
     "eval": "node scripts/eval.mjs",
     "report": "node scripts/report.mjs",
     "test:reference": "node scripts/eval.mjs --tool reference --task 01-generate-tests && node scripts/eval.mjs --tool reference --task 02-fix-failing-test"

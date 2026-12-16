@@ -9,7 +9,7 @@ The error in [`error.log`](error.log) is genuine output from running [`failing.s
 ## Run it
 
 1. Start a **new chat**. Don't let the tool see this repository.
-2. Paste the prompt below, replacing the placeholders with [`failing.spec.ts`](failing.spec.ts), [`error.log`](error.log) and [`app/login.html`](../../app/login.html).
+2. Paste the whole of [`prompt.txt`](prompt.txt). It is the prompt below with every placeholder already filled in (rebuild it with `npm run prompts`).
 3. Save the full reply as `submissions/<tool>/04-debug-from-log.md`, unedited.
 
 ## Prompt

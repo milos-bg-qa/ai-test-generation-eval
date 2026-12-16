@@ -7,7 +7,7 @@
 ## Run it
 
 1. Start a **new chat** with the tool. Don't let it see this repository: the app's JavaScript contains the seeded bugs.
-2. Paste the prompt below, replacing the two placeholders with the contents of [`tasks/shared/login-spec.md`](../shared/login-spec.md) and [`app/login.html`](../../app/login.html).
+2. Paste the whole of [`prompt.txt`](prompt.txt). It is the prompt below with every placeholder already filled in (rebuild it with `npm run prompts`).
 3. Save the test file it returns as `submissions/<tool>/01-generate-tests.spec.ts`, unedited. If it doesn't compile, that's a result too.
 4. Save the full reply (including any explanation) as `submissions/<tool>/01-generate-tests.md`.
 

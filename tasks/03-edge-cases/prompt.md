@@ -7,7 +7,7 @@
 ## Run it
 
 1. Start a **new chat**. Don't let the tool see this repository.
-2. Paste the prompt below, replacing the placeholder with [`tasks/shared/login-spec.md`](../shared/login-spec.md).
+2. Paste the whole of [`prompt.txt`](prompt.txt). It is the prompt below with every placeholder already filled in (rebuild it with `npm run prompts`).
 3. Save the full reply as `submissions/<tool>/03-edge-cases.md`, unedited.
 
 ## Prompt

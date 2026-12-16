@@ -1,0 +1,88 @@
+This Playwright test fails. Fix it so it correctly checks the requirement. Reply with the full fixed test file and a short explanation of what you changed and why.
+
+Requirement: After 3 failed sign-in attempts in a row, the page shows "Too many failed attempts. Try again in 15 minutes." and the Sign in button is disabled.
+
+Test:
+```ts
+import { test, expect } from '@playwright/test';
+
+test('locks the form after 3 failed attempts', async ({ page }) => {
+  await page.goto('/');
+
+  for (let i = 0; i < 3; i++) {
+    await page.getByLabel('Email').fill('demo@example.com');
+    await page.getByLabel('Password', { exact: true }).fill('wrong-password');
+    await page.getByRole('button', { name: 'Log in' }).click();
+    await page.waitForTimeout(1000);
+  }
+
+  expect(page.getByText('Too many failed attempts')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeDisabled();
+});
+```
+
+Output:
+```text
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tasks/02-fix-failing-test/broken.spec.ts:3:1 › locks the form after 3 failed attempts (15.1s)
+
+
+  1) [chromium] › tasks/02-fix-failing-test/broken.spec.ts:3:1 › locks the form after 3 failed attempts 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.click: Test timeout of 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Log in' })
+
+
+       7 |     await page.getByLabel('Email').fill('demo@example.com');
+       8 |     await page.getByLabel('Password', { exact: true }).fill('wrong-password');
+    >  9 |     await page.getByRole('button', { name: 'Log in' }).click();
+         |                                                        ^
+      10 |     await page.waitForTimeout(1000);
+      11 |   }
+      12 |
+        at tasks/02-fix-failing-test/broken.spec.ts:9:56
+```
+
+HTML of the page:
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Demo App</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Sign in</h1>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username">
+        <p class="field-error" id="email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input id="password" name="password" type="password" autocomplete="current-password">
+          <button type="button" id="toggle-password" aria-label="Show password">Show</button>
+        </div>
+        <p class="field-error" id="password-error" aria-live="polite"></p>
+      </div>
+
+      <div id="form-error" class="form-error" role="alert"></div>
+
+      <button type="submit" id="sign-in">Sign in</button>
+    </form>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>
+```

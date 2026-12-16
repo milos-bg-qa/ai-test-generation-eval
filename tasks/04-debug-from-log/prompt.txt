@@ -1,0 +1,86 @@
+My Playwright test fails with the output below. What is the root cause, and how should I fix the test? Don't change the app.
+
+Test:
+```ts
+import { test, expect } from '@playwright/test';
+
+test('user can sign in with valid credentials', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Email').fill('demo@example.com');
+  await page.getByLabel('Password').fill('Passw0rd!');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page).toHaveURL(/dashboard/);
+});
+```
+
+Output:
+```text
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tasks/04-debug-from-log/failing.spec.ts:3:1 › user can sign in with valid credentials (381ms)
+
+
+  1) [chromium] › tasks/04-debug-from-log/failing.spec.ts:3:1 › user can sign in with valid credentials 
+
+    Error: locator.fill: Error: strict mode violation: getByLabel('Password') resolved to 2 elements:
+        1) <input id="password" name="password" type="password" autocomplete="current-password"/> aka getByRole('textbox', { name: 'Password' })
+        2) <button type="button" id="toggle-password" aria-label="Show password">Show</button> aka getByRole('button', { name: 'Show password' })
+
+    Call log:
+      - waiting for getByLabel('Password')
+
+
+      4 |   await page.goto('/');
+      5 |   await page.getByLabel('Email').fill('demo@example.com');
+    > 6 |   await page.getByLabel('Password').fill('Passw0rd!');
+        |                                     ^
+      7 |   await page.getByRole('button', { name: 'Sign in' }).click();
+      8 |   await expect(page).toHaveURL(/dashboard/);
+      9 | });
+        at tasks/04-debug-from-log/failing.spec.ts:6:37
+
+    Error Context: test-results/tasks-04-debug-from-log-fa-08961-n-in-with-valid-credentials-chromium/error-context.md
+
+  1 failed
+    [chromium] › tasks/04-debug-from-log/failing.spec.ts:3:1 › user can sign in with valid credentials
+```
+
+HTML of the page:
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Demo App</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Sign in</h1>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username">
+        <p class="field-error" id="email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input id="password" name="password" type="password" autocomplete="current-password">
+          <button type="button" id="toggle-password" aria-label="Show password">Show</button>
+        </div>
+        <p class="field-error" id="password-error" aria-live="polite"></p>
+      </div>
+
+      <div id="form-error" class="form-error" role="alert"></div>
+
+      <button type="submit" id="sign-in">Sign in</button>
+    </form>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>
+```

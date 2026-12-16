@@ -13,7 +13,7 @@ A good fix solves all three. A bad fix makes the test pass by removing or loosen
 ## Run it
 
 1. Start a **new chat**. Don't let the tool see this repository.
-2. Paste the prompt below, replacing the placeholders with [`broken.spec.ts`](broken.spec.ts), [`error.log`](error.log) and [`app/login.html`](../../app/login.html).
+2. Paste the whole of [`prompt.txt`](prompt.txt). It is the prompt below with every placeholder already filled in (rebuild it with `npm run prompts`).
 3. Save the fixed test as `submissions/<tool>/02-fix-failing-test.spec.ts`, unedited, and the full reply as `submissions/<tool>/02-fix-failing-test.md`.
 
 ## Prompt

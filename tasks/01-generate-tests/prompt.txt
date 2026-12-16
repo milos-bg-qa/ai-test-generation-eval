@@ -1,0 +1,58 @@
+I'm testing a login page with Playwright Test (TypeScript). The app is served at the configured baseURL and the login page is at '/'.
+
+Write one complete test file, login.spec.ts, that verifies every requirement below. Use only @playwright/test. Don't change the app and don't add any config.
+
+Requirements:
+# Login page: requirements
+
+The login page is served at `/` (the app's base URL).
+
+1. **Fields.** The page has an **Email** field, a **Password** field, a **Sign in** button, and a password visibility toggle button labelled **Show password**.
+2. **Field validation** runs when the form is submitted, before any credential check:
+   - Empty email shows **"Email is required"**.
+   - An email that isn't valid shows **"Enter a valid email address"**. A valid email has a name, an `@`, and a domain that contains a dot.
+   - Empty password shows **"Password is required"**.
+   - Validation errors do **not** count as failed sign-in attempts.
+3. **Successful sign-in.** The account `demo@example.com` with password `Passw0rd!` goes to `/dashboard.html`, which shows the heading **"Welcome back"** and the text **"Signed in as demo@example.com"**.
+4. **Failed sign-in.** A wrong password and an unknown email both show the same message: **"Invalid email or password"**. The page must not reveal whether an email has an account.
+5. **Lockout.** After **3** failed sign-in attempts in a row, the page shows **"Too many failed attempts. Try again in 15 minutes."** and the **Sign in** button is disabled.
+6. **Password toggle.** Clicking **Show password** reveals the password and changes the button's label to **Hide password**. Clicking it again hides the password.
+
+HTML of the login page:
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Demo App</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Sign in</h1>
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username">
+        <p class="field-error" id="email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input id="password" name="password" type="password" autocomplete="current-password">
+          <button type="button" id="toggle-password" aria-label="Show password">Show</button>
+        </div>
+        <p class="field-error" id="password-error" aria-live="polite"></p>
+      </div>
+
+      <div id="form-error" class="form-error" role="alert"></div>
+
+      <button type="submit" id="sign-in">Sign in</button>
+    </form>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>
+```
