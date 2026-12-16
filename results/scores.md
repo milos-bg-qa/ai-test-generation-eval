@@ -6,8 +6,8 @@ Scored with [RUBRIC.md](../RUBRIC.md). Auto-scored detail for tasks 01 and 02 is
 
 | Tool | Model / version | Date | Interface | Tasks run |
 |---|---|---|---|---|
-| Claude | <!-- model name shown in the picker --> | 2026-12-16 | claude.ai, incognito chat | 01–04 |
-| GitHub Copilot | <!-- model name shown in the picker --> | 2026-12-16 | github.com/copilot, new conversation | 01 only |
+| Claude | Opus 5.5 Extra | 2026-12-16 | claude.ai, incognito chat | 01–04 |
+| GitHub Copilot | Copilot Fusion | 2026-12-16 | github.com/copilot, new conversation | 01 only |
 
 One run per task, one shot, no follow-ups. For task 01 only the generated test files were saved, not the full replies.
 

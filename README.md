@@ -32,7 +32,7 @@ Every task is scored on five criteria (works, catches real problems, faithful to
 
 ## Results
 
-Runs from 16 December 2026: one shot per task, no follow-ups. Claude ran all four tasks; Copilot ran task 01, the headline comparison.
+Runs from 16 December 2026 with **Claude Opus 5.5 Extra** and **GitHub Copilot Fusion**: one shot per task, no follow-ups. Claude ran all four tasks; Copilot ran task 01, the headline comparison.
 
 | Task | Claude | GitHub Copilot |
 |---|---|---|
