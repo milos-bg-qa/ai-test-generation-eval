@@ -25,7 +25,7 @@ for (const file of files) {
     ? r.runs.filter((run) => run.variant !== 'good' && run.outcome !== 'fail').map((run) => run.variant)
     : [];
   lines.push(
-    `| ${r.tool} | ${r.task} | ${r.correctBuildPasses ? 'yes' : 'no'} | ${r.bugsCaught}/${r.bugsTotal} | ${missed.join(', ') || '–'} |`,
+    `| ${r.tool} | ${r.task} | ${r.correctBuildPasses ? 'yes' : 'no'} | ${r.bugsCaught}/${r.bugsTotal} | ${r.correctBuildPasses ? missed.join(', ') || '–' : 'not counted (fails on the correct build)'} |`,
   );
 }
 

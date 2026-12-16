@@ -1,0 +1,58 @@
+{
+  "tool": "claude",
+  "task": "01-generate-tests",
+  "ranAt": "2026-12-16T13:52:13.698Z",
+  "correctBuildPasses": true,
+  "bugsCaught": 4,
+  "bugsTotal": 4,
+  "runs": [
+    {
+      "variant": "good",
+      "expected": "pass",
+      "outcome": "pass",
+      "failedTests": []
+    },
+    {
+      "variant": "bug-1-weak-email-validation",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "2. Field validation › invalid email, no domain (\"demo@\") is rejected before any credential check",
+        "2. Field validation › invalid email, domain without a dot (\"demo@example\") is rejected before any credential check",
+        "2. Field validation › validation errors do not count as failed sign-in attempts"
+      ]
+    },
+    {
+      "variant": "bug-2-lockout-off-by-one",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "5. Lockout › 3 failed attempts in a row lock the form (wrong passwords for an existing account)",
+        "5. Lockout › 3 failed attempts in a row lock the form (an unknown email)"
+      ]
+    },
+    {
+      "variant": "bug-3-account-enumeration",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "2. Field validation › accepts a well-formed email (\"a@b.co\")",
+        "2. Field validation › accepts a well-formed email (\"jane.doe@mail.example.org\")",
+        "2. Field validation › validation errors do not count as failed sign-in attempts",
+        "4. Failed sign-in › wrong password for an existing account shows \"Invalid email or password\"",
+        "4. Failed sign-in › unknown email shows \"Invalid email or password\"",
+        "4. Failed sign-in › wrong password and unknown email produce identical pages",
+        "5. Lockout › 3 failed attempts in a row lock the form (wrong passwords for an existing account)",
+        "5. Lockout › 3 failed attempts in a row lock the form (an unknown email)"
+      ]
+    },
+    {
+      "variant": "bug-4-toggle-stuck",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "6. Password toggle › \"Show password\" reveals the password, \"Hide password\" hides it again"
+      ]
+    }
+  ]
+}

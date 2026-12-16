@@ -5,5 +5,9 @@ A bug counts as caught when the suite passes on the correct build and fails on t
 
 | Tool | Task | Passes on correct build | Bugs caught | Missed |
 |---|---|---|---|---|
+| claude | 01-generate-tests | yes | 4/4 | – |
+| claude | 02-fix-failing-test | yes | 1/1 | – |
+| copilot-locator-fix | 01-generate-tests | yes | 3/4 | bug-1-weak-email-validation |
+| copilot | 01-generate-tests | no | 0/4 | not counted (fails on the correct build) |
 | reference | 01-generate-tests | yes | 4/4 | – |
 | reference | 02-fix-failing-test | yes | 1/1 | – |

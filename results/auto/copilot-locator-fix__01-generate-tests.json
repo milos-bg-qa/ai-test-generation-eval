@@ -1,0 +1,46 @@
+{
+  "tool": "copilot-locator-fix",
+  "task": "01-generate-tests",
+  "ranAt": "2026-12-16T13:53:38.057Z",
+  "correctBuildPasses": true,
+  "bugsCaught": 3,
+  "bugsTotal": 4,
+  "runs": [
+    {
+      "variant": "good",
+      "expected": "pass",
+      "outcome": "pass",
+      "failedTests": []
+    },
+    {
+      "variant": "bug-1-weak-email-validation",
+      "expected": "fail",
+      "outcome": "pass",
+      "failedTests": []
+    },
+    {
+      "variant": "bug-2-lockout-off-by-one",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "validates fields before checking credentials and locks out after three failures"
+      ]
+    },
+    {
+      "variant": "bug-3-account-enumeration",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "validates fields before checking credentials and locks out after three failures"
+      ]
+    },
+    {
+      "variant": "bug-4-toggle-stuck",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "toggles password visibility"
+      ]
+    }
+  ]
+}

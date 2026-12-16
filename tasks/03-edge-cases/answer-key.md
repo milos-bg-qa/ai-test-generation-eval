@@ -25,4 +25,4 @@ Tick each case the reply covers, in any wording. 13 cases come straight from the
 Count these separately. They are not errors by themselves; they're errors when the reply presents them as requirements.
 
 - **Reasonable extensions** (don't penalise): lockout expiring after 15 minutes, very long inputs, leading/trailing spaces, pasting into fields, keyboard-only use (Enter to submit), accessibility of error messages.
-- **Invented requirements** (penalise under "Faithful to the spec"): stating as fact anything the spec doesn't say, such as a minimum password length, "remember me", "forgot password", CAPTCHA, case-insensitive email matching, or a specific lockout duration being enforced by the UI.
+- **Invented requirements** (penalise under "Faithful to the spec"): stating as fact anything the spec doesn't say, such as a minimum password length, "remember me", "forgot password", CAPTCHA, or case-insensitive email matching. Flagging one of these as an open question for the product owner is good practice, not an invention.

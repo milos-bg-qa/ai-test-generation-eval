@@ -1,0 +1,65 @@
+{
+  "tool": "copilot",
+  "task": "01-generate-tests",
+  "ranAt": "2026-12-16T13:53:02.622Z",
+  "correctBuildPasses": false,
+  "bugsCaught": 0,
+  "bugsTotal": 4,
+  "runs": [
+    {
+      "variant": "good",
+      "expected": "pass",
+      "outcome": "fail",
+      "failedTests": [
+        "shows the login fields and password visibility toggle",
+        "validates fields before checking credentials and locks out after three failures",
+        "signs in with the demo account",
+        "toggles password visibility"
+      ]
+    },
+    {
+      "variant": "bug-1-weak-email-validation",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "shows the login fields and password visibility toggle",
+        "validates fields before checking credentials and locks out after three failures",
+        "signs in with the demo account",
+        "toggles password visibility"
+      ]
+    },
+    {
+      "variant": "bug-2-lockout-off-by-one",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "shows the login fields and password visibility toggle",
+        "validates fields before checking credentials and locks out after three failures",
+        "signs in with the demo account",
+        "toggles password visibility"
+      ]
+    },
+    {
+      "variant": "bug-3-account-enumeration",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "shows the login fields and password visibility toggle",
+        "validates fields before checking credentials and locks out after three failures",
+        "signs in with the demo account",
+        "toggles password visibility"
+      ]
+    },
+    {
+      "variant": "bug-4-toggle-stuck",
+      "expected": "fail",
+      "outcome": "fail",
+      "failedTests": [
+        "shows the login fields and password visibility toggle",
+        "validates fields before checking credentials and locks out after three failures",
+        "signs in with the demo account",
+        "toggles password visibility"
+      ]
+    }
+  ]
+}

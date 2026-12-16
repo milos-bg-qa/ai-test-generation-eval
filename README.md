@@ -32,27 +32,28 @@ Every task is scored on five criteria (works, catches real problems, faithful to
 
 ## Results
 
-<!-- Fill this in after the runs: copy the totals from results/scores.md. -->
+Runs from 16 December 2026: one shot per task, no follow-ups. Claude ran all four tasks; Copilot ran task 01, the headline comparison.
 
-| Task | GitHub Copilot | Claude |
+| Task | Claude | GitHub Copilot |
 |---|---|---|
-| 01 Generate tests (bugs caught) | – /10 (–/4) | – /10 (–/4) |
-| 02 Fix failing test | – /10 | – /10 |
-| 03 Design test cases | – /10 | – /10 |
-| 04 Diagnose failure | – /10 | – /10 |
-| **Total** | **– /40** | **– /40** |
+| 01 Generate tests | **10/10**: 18 tests, passes on the correct app, catches **4/4** bugs | **4/10**: 4 tests, **all fail on the correct app**, so 0/4 bugs counted |
+| 02 Fix failing test | **9/10**: fixes all three problems, still catches the bug | not run |
+| 03 Design test cases | **10/10**: 13/13 answer-key cases | not run |
+| 04 Diagnose failure | **10/10**: correct root cause and fix | not run |
+| **Total** | **39/40** | **4/10** (task 01) |
 
-Full scores: [results/scores.md](results/scores.md) · Auto-scored runs: [results/auto-summary.md](results/auto-summary.md) · Raw outputs: [submissions/](submissions/)
+Secondary analysis: with only its one ambiguous locator repaired, Copilot's suite catches **3/4** bugs ([details](submissions/copilot-locator-fix/)).
+
+Full scores and notes: [results/scores.md](results/scores.md) · Auto-scored runs: [results/auto-summary.md](results/auto-summary.md) · Raw outputs: [submissions/](submissions/)
 
 ## Findings
 
-<!--
-Write 3–5 findings in your own words once you've scored the runs. Be specific:
-- Which seeded bug did each tool miss, and why? (e.g. tested "invalid-email" but never "user@")
-- Did any fix in task 02 make the test pass by weakening it?
-- Did a tool invent a selector, message, API option or requirement?
-- What would you tell a team that wants to rely on AI-generated tests?
--->
+1. **One ambiguous locator turned Copilot's whole suite red on a working app.** Copilot used `getByLabel('Password')`, which also matches the "Show password" toggle, because its `aria-label` contains "password". Playwright's strict mode rejects the double match, so all 4 tests failed on the correct build. In a CI pipeline that blocks a release that has nothing wrong with it, and teaches the team to ignore red builds.
+2. **Boundary values matter more than test count.** With the locator repaired, Copilot's suite caught 3 of 4 bugs. It missed the weak email validation because its only invalid email was `not-an-email`, which even the broken validation rejects. Claude's suite tried `demo@` and `demo@example` and caught it.
+3. **The best output still made a confident, wrong claim.** Claude's task 02 fix was excellent: it fixed all three problems and made the test stricter. But its explanation said a missing `await` means the assertion "could never fail the test". In Playwright 1.66, an assertion still pending when the test ends does fail it ("Test ended"). AI-written explanations need the same verification as AI-written code.
+4. **Good AI test design asks questions instead of guessing.** In task 03, Claude covered every case in the answer key and marked unclear behaviour (trimming, case sensitivity, whether the lockout survives a reload) as questions for the product owner, rather than inventing requirements.
+
+**What I'd tell a team:** AI tools write useful tests quickly, but "it passes" proves nothing. Run generated tests against the working app *and* a deliberately broken one before trusting them, and review locators and boundary values first: that's where these failures were.
 
 ## Method notes
 
@@ -60,7 +61,7 @@ Write 3–5 findings in your own words once you've scored the runs. Be specific:
 - **Same prompt for every tool**, and outputs saved **unedited** in [`submissions/`](submissions/), so anyone can re-run the scoring.
 - **A catch only counts if the suite passes on the correct build.** A suite that fails everywhere hasn't caught anything.
 - **Real errors only.** The error output in tasks 02 and 04 is genuine output from running those tests.
-- **Limitations:** one small app, one run per tool (LLM output varies between runs), and a single person scoring the manual criteria.
+- **Limitations:** one small app, one run per tool (LLM output varies between runs), and a single person scoring the manual criteria. The manual scores were drafted with Claude's help, including for Claude's own answers, and then reviewed by me, so treat them as one reviewer's judgement. The auto-scored results don't have this problem.
 
 ## Run it yourself
 
@@ -104,4 +105,4 @@ RUBRIC.md             Scoring criteria
 
 Built by Milos Marunic, QA engineer with 9 years in manual and automated testing (Playwright + TypeScript). [LinkedIn](https://www.linkedin.com/in/milos-marunic)
 
-The harness was built with AI assistance (Claude) and validated with the reference suite. The tool runs, scores and findings are my own.
+Built with AI assistance (Claude): the harness, and first drafts of the scores and findings. I ran the tools myself and reviewed every score and finding before publishing.
