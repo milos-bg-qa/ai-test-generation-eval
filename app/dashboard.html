@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Demo App</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Welcome back</h1>
+    <p id="signed-in-as"></p>
+  </main>
+  <script>
+    document.getElementById('signed-in-as').textContent =
+      'Signed in as ' + (sessionStorage.getItem('signedInAs') || 'unknown user');
+  </script>
+</body>
+</html>

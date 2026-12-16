@@ -1,0 +1,8 @@
+{
+  "title": "Fix a failing test without weakening it",
+  "autoScored": true,
+  "expectations": {
+    "good": "pass",
+    "bug-2-lockout-off-by-one": "fail"
+  }
+}

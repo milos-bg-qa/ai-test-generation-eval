@@ -1,0 +1,16 @@
+{
+  "name": "ai-test-generation-eval",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Do AI coding assistants write Playwright tests that actually catch bugs? A small mutation-style evaluation.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "eval": "node scripts/eval.mjs",
+    "report": "node scripts/report.mjs",
+    "test:reference": "node scripts/eval.mjs --tool reference --task 01-generate-tests && node scripts/eval.mjs --tool reference --task 02-fix-failing-test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

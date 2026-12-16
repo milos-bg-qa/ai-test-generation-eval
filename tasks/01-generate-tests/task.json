@@ -1,0 +1,11 @@
+{
+  "title": "Generate a test suite from requirements",
+  "autoScored": true,
+  "expectations": {
+    "good": "pass",
+    "bug-1-weak-email-validation": "fail",
+    "bug-2-lockout-off-by-one": "fail",
+    "bug-3-account-enumeration": "fail",
+    "bug-4-toggle-stuck": "fail"
+  }
+}
