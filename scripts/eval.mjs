@@ -18,6 +18,13 @@ if (!tool || !task) {
   console.error('Usage: npm run eval -- --tool <copilot|claude|reference|...> --task <task-folder>');
   process.exit(1);
 }
+// Names end up in a shell command, so only allow plain folder names.
+for (const [name, value] of Object.entries({ tool, task })) {
+  if (!/^[\w.-]+$/.test(value)) {
+    console.error(`Invalid --${name} "${value}": use letters, digits, dots, dashes or underscores.`);
+    process.exit(1);
+  }
+}
 
 const taskConfigPath = path.join('tasks', task, 'task.json');
 if (!existsSync(taskConfigPath)) {
@@ -70,10 +77,12 @@ for (const [variant, expected] of Object.entries(taskConfig.expectations)) {
   rmSync(jsonFile, { force: true });
 
   process.stdout.write(`Running ${specFile} against "${variant}"... `);
-  spawnSync('npx', ['playwright', 'test', specFile.split(path.sep).join('/'), '--reporter=json'], {
+  // One command string (not an args array) so it runs the same way on Windows, macOS and Linux.
+  const command = `npx playwright test "${specFile.split(path.sep).join('/')}" --reporter=json`;
+  spawnSync(command, {
     env: { ...process.env, APP_VARIANT: variant, PLAYWRIGHT_JSON_OUTPUT_NAME: jsonFile },
     encoding: 'utf8',
-    shell: process.platform === 'win32',
+    shell: true,
   });
 
   const report = existsSync(jsonFile) ? JSON.parse(readFileSync(jsonFile, 'utf8')) : null;
